@@ -1,0 +1,1 @@
+emailXender est un service d'envoie de mail simultané à plusieurs contacts depuis une liste de mail collecté dans un fichier google Sheet. 
