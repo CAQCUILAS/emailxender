@@ -1,5 +1,19 @@
 import gspread
+import os
 from oauth2client.service_account import ServiceAccountCredentials
+from dotenv import load_dotenv
+
+load_dotenv()
+
+#Aller à la racine du projet
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+#Importer la variable d'environnement credentials.json
+credentialGoogle_relative=os.getenv('credentialGoogle')
+
+#créer un chemin absolu vers le fichier credentials.json
+credentialGoogle=os.path.join(BASE_DIR, credentialGoogle_relative)
+
 
 """
 readSheet pemet de lire les données d'un fichier googleSheet. Pour que cela marche il est important
@@ -24,7 +38,7 @@ def readSheet(nom_fichier_sheet) :
     une clé credentials.json. C'est le moyen de google d'authentifier
     le compte de la personne
     """
-    creds = ServiceAccountCredentials.from_json_keyfile_name("credentials.json", scope)
+    creds = ServiceAccountCredentials.from_json_keyfile_name(credentialGoogle, scope)
     client = gspread.authorize(creds)
 
     # Ouvrir la feuille (par son nom)

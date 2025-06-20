@@ -1,3 +1,5 @@
-credentials.json
+secret/credentials.json
 env/
-__pycache__/
+.env
+sheet/__pycache__/
+

@@ -1,7 +1,7 @@
 """
 Il est important de renommer le nom de la feuille de votre google sheet en
 /sheet1/. Si vous voulez conserver le nom de votre feuille, vous devez faire une modification
-dans le fichier readSheet et suivre les étapes dans la ligne 5. En plus de cela, il faut
+dans le fichier readSheet.py et suivre les étapes dans la ligne 5. En plus de cela, il faut
 partager le mail du service account avec le fichier qui veut être lu
 
 """
