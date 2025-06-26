@@ -15,17 +15,19 @@ credentialGoogle_relative=os.getenv('credentialGoogle')
 credentialGoogle=os.path.join(BASE_DIR, credentialGoogle_relative)
 
 
-"""
-readSheet pemet de lire les données d'un fichier googleSheet. Pour que cela marche il est important
-que le nom de la première feuille soit sheet1. Sinon on peut modifier ce nom au niveau
-de la ligne 32 en l'adaptatant au nom exact de la feuille sur google sheet"""
 
 def readSheet(nom_fichier_sheet) :
+    """
+readSheet pemet de lire les données d'un fichier googleSheet. Pour que cela marche il est important
+que le nom de la première feuille soit sheet1. Sinon on peut modifier ce nom au niveau
+de la ligne 48 en l'adaptatant au nom exact de la feuille sur google sheet
+"""
+
     # Définir la portée d'accès
-    """
-    Permet de lister des autorisations que 
-    mon script demande à Google
-    """
+    
+    # Permet de lister des autorisations que 
+    # mon script demande à Google
+    # pour accéder à Google Sheets et Google Drive
     scope = [
         "https://spreadsheets.google.com/feeds",
         "https://www.googleapis.com/auth/spreadsheets",

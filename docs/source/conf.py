@@ -8,16 +8,17 @@
 
 import os
 import sys
-sys.path.insert(0, os.path.abspath('..'))
+sys.path.insert(0, os.path.abspath('../..'))
 project = 'emailXender'
-copyright = '2025, Kadoukpe A.Z. AKPAKI'
-author = 'Kadoukpe A.Z. AKPAKI'
+copyright = '2025, knecTiK'
+author = 'Projet collaboratif : knecTiK (infaiblatique@gmail.com) & CAQCUILAS'
 release = '0.1'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
-extensions = ['sphinx.ext.autodoc', 'sphinx.ext.napoleon']
+extensions = ['sphinx.ext.autodoc', 'sphinx.ext.napoleon', 'sphinx.ext.viewcode']
+
 
 templates_path = ['_templates']
 exclude_patterns = []

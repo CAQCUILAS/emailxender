@@ -2,4 +2,6 @@ sheet/secret/credentials.json
 env/
 .env
 sheet/__pycache__/
+emailXender/__pycache__/
+docs/build/
 

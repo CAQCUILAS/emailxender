@@ -15,6 +15,7 @@
     <script src="_static/translations.js?v=e6b791cb"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Recherche" href="search.html" />
+    <link rel="next" title="Introduction" href="introduction.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
   
@@ -34,14 +35,82 @@
             
   <section id="emailxender-documentation">
 <h1>emailXender documentation<a class="headerlink" href="#emailxender-documentation" title="Lien vers cette rubrique">¶</a></h1>
-<p>Add your content using <code class="docutils literal notranslate"><span class="pre">reStructuredText</span></code> syntax. See the
-<a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html">reStructuredText</a>
-documentation for details.</p>
-<p><em>En italique</em>
-<strong>en gras</strong>
-<code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">code</span></code></p>
-<div class="toctree-wrapper compound">
+<section id="bienvenue-dans-la-documentation-du-projet-d-emailing">
+<h2>Bienvenue dans la documentation du projet d’emailing !<a class="headerlink" href="#bienvenue-dans-la-documentation-du-projet-d-emailing" title="Lien vers cette rubrique">¶</a></h2>
+<p>Ce projet permet d’envoyer automatiquement un e-mail personnalisé à plusieurs destinataires à partir d’un fichier Google Sheet.
+Il est pensé pour éviter le copier-coller manuel ou l’usage du champ CCI.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Ce projet est conçu pour les utilisateurs ayant des bases en Python.
+Vous devez avoir installé Python 3.10+ et comprendre les scripts de base.</p>
 </div>
+</section>
+<section id="contenu-de-la-documentation">
+<h2>Contenu de la documentation<a class="headerlink" href="#contenu-de-la-documentation" title="Lien vers cette rubrique">¶</a></h2>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Sommaire</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Utilisation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#connexion-a-google-sheet">Connexion à Google Sheet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#service-denvoi-de-mail">Service d’envoi de mail</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#securite-avec-env">Sécurité avec .env</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="module.html">Documentation du code</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="module.html#sheet.readSheet.readSheet"><code class="docutils literal notranslate"><span class="pre">readSheet()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="module.html#emailXender.sendEmail.sendMail"><code class="docutils literal notranslate"><span class="pre">sendMail()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Lien vers cette rubrique">¶</a></h2>
+<ol class="arabic">
+<li><p>Cloner le projet (vous pouvez écrire à knecTiK pour obtenir le lien)</p></li>
+<li><p>Créer un environnement virtuel Python</p></li>
+<li><p>Installer les dépendances :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+</li>
+<li><p>Ajouter vos informations dans le fichier <code class="docutils literal notranslate"><span class="pre">.env</span></code></p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">expediteurMail</span><span class="o">=</span><span class="s">votreadresse@gmail.com</span>
+<span class="na">gmailPass</span><span class="o">=</span><span class="s">mot_de_passe_application</span>
+<span class="na">credentialGoogle</span><span class="o">=</span><span class="s">sheet/secret/credentials.json</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="structure-du-projet">
+<h2>Structure du projet<a class="headerlink" href="#structure-du-projet" title="Lien vers cette rubrique">¶</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>emailing_project/
+├── main.py
+├── .env
+├── requirements.txt
+├── emailXender/
+│   └── sendEmail.py
+├── sheet/
+│   ├── contact.py
+│   ├── readSheet.py
+│   └── secret/
+│       └── credentials.json  -- ignoré par Git
+</pre></div>
+</div>
+</section>
+<section id="documentation-du-code-source">
+<h2>Documentation du code source<a class="headerlink" href="#documentation-du-code-source" title="Lien vers cette rubrique">¶</a></h2>
+<p>Les modules sont détaillés ici : <code class="docutils literal notranslate"><span class="pre">readSheet</span></code>, <code class="docutils literal notranslate"><span class="pre">contact</span></code>, <code class="docutils literal notranslate"><span class="pre">sendEmail</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">Voir aussi</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://cloud.google.com/iam/docs/service-accounts-create">Créer un compte de service Google</a></p></li>
+<li><p><a class="reference external" href="https://support.google.com/accounts/answer/185833">Configurer un mot de passe d’application Gmail</a></p></li>
+</ul>
+</div>
+</section>
 </section>
 
 
@@ -70,11 +139,18 @@ documentation for details.</p>
     </div>
 </search>
 <script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Sommaire</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Utilisation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module.html">Documentation du code</a></li>
+</ul>
 
 <div class="relations">
 <h3>Related Topics</h3>
 <ul>
   <li><a href="#">Documentation overview</a><ul>
+      <li>Next: <a href="introduction.html" title="Chapitre suivant">Introduction</a></li>
   </ul></li>
 </ul>
 </div>
@@ -91,7 +167,7 @@ documentation for details.</p>
       <div class="clearer"></div>
     </div>
     <div class="footer">
-      &#169;2025, Kadoukpe A.Z. AKPAKI.
+      &#169;2025, knecTiK.
       
       |
       Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
