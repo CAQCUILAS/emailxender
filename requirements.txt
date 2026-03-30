@@ -20,7 +20,7 @@ pyasn1_modules==0.4.2
 Pygments==2.19.1
 pyparsing==3.2.3
 python-dotenv==1.1.0
-requests==2.32.4
+requests==2.33.1
 requests-oauthlib==2.0.0
 roman-numerals-py==3.1.0
 rsa==4.9.1
